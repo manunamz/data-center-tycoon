@@ -27,6 +27,7 @@ yarn dev            # http://localhost:5420
 - Drag with **Conveyor** to lay belts. Drag with **Select** (or two fingers) to pan; pinch or wheel to zoom.
 - The chain: **Ore Drill** on ore → **Wafer Fab** (silicon → wafer, copper → 2 wire) → **GPU Assembler** (1 wafer + 2 wire → GPU) → **Server Rack** (8 GPUs, $2/s each). An **Export Dock** sells anything you send it.
 - Racks only earn at full speed with enough **power** (Solar, Gas Turbine) and **cooling** (CRAC, Lake Chiller, which has to touch the lake).
+- The town has opinions. Gas turbines upset it most, lake chillers some, racks a little; solar not at all. The **Goodwill** meter shows how it feels, and when it sours, protestors walk in with signs and picket those buildings. A picketed building (two or more people around it) shuts down until you tap a protestor and **hear them out**, which costs $60 a head and buys you some time. **Community Parks** calm the town for good.
 - Keys: R rotate, Q / Esc back to Select, T switch theme, 1–9 pick a tool, right-drag pan.
 - Two looks: **Industrial**, a night-shift factory floor, and **Neon Grid**, the same machines after dark: graphite bodies with cyan trim and glowing windows on a black floor ruled with faint light lines. Switch with ◐ in the top bar, the Theme button on the title screen, or T.
 
@@ -40,6 +41,7 @@ Plain JavaScript modules, built with Vite. No framework.
 - `src/state.js`: the one mutable `game` object. `game.S` is the run that gets saved.
 - `src/world.js`: seeded map generation and the pre-rendered terrain.
 - `src/sim.js`: placing and removing buildings, and `step(dt)`, the fixed-step simulation.
+- `src/protest.js`: the town's unrest, protestors arriving and picketing, and hearing them out.
 - `src/draw.js`: the per-frame map render: buildings, belt items, status icons, the placement ghost.
 - `src/theme.js` picks the theme. `src/themes/sprites.js` draws every building, item, terrain tile and tool icon from a palette; `src/themes/industrial.js` and `src/themes/grid.js` are those palettes plus the overlay colours. The page chrome follows through CSS variables on `<html data-theme>`.
 - `src/ui.js`, `src/input.js`, `src/save.js`: HUD and menus, pointer and keyboard input, autosave.

@@ -361,6 +361,93 @@ export function makeSprites(P) {
         }
         break;
       }
+      case 'park': {
+        const C = P.park;
+        g.fillStyle = C.grass;
+        g.fillRect(px + 1, py + 1, T - 2, T - 2);
+        g.fillStyle = C.edge;
+        g.fillRect(px + 1, py + T - 3, T - 2, 2);
+        g.fillStyle = C.path;
+        g.beginPath();
+        g.moveTo(px + 1, py + 22);
+        g.quadraticCurveTo(px + 16, py + 17, px + T - 1, py + 25);
+        g.lineTo(px + T - 1, py + 29);
+        g.quadraticCurveTo(px + 16, py + 21, px + 1, py + 26);
+        g.fill();
+        g.fillStyle = C.bloom;
+        for (const [fx, fy] of [
+          [5, 6],
+          [8, 14],
+          [26, 8],
+          [22, 15],
+        ])
+          g.fillRect(px + fx, py + fy, 2, 2);
+        g.fillStyle = C.bench;
+        g.fillRect(px + 19, py + 19, 9, 2);
+        g.fillRect(px + 20, py + 21, 1, 2);
+        g.fillRect(px + 26, py + 21, 1, 2);
+        g.fillStyle = P.shadow;
+        g.beginPath();
+        g.ellipse(px + 13, py + 16, 8, 3.5, 0, 0, 7);
+        g.fill();
+        g.fillStyle = C.trunk;
+        g.fillRect(px + 11, py + 9, 3, 7);
+        g.fillStyle = C.tree;
+        g.beginPath();
+        g.arc(px + 12.5, py + 8, 7, 0, 7);
+        g.fill();
+        g.fillStyle = C.leafHi;
+        g.beginPath();
+        g.arc(px + 10.5, py + 6, 3.5, 0, 7);
+        g.fill();
+        break;
+      }
+    }
+    g.restore();
+  }
+
+  // A protestor at world point (x, y), feet on the point. Their look comes from p.k, so each
+  // person keeps the same skin and shirt; picketers wave their sign, people heading home don't.
+  function drawPerson(g, p, x, y, t) {
+    const C = P.people,
+      ph = (p.k % 97) * 0.37,
+      walking = p.st !== 'picket',
+      bob = Math.abs(Math.sin(t * (walking ? 9 : 4) + ph)) * (walking ? 1.3 : 0.8);
+    g.save();
+    g.translate(x, y);
+    g.fillStyle = P.shadow;
+    g.beginPath();
+    g.ellipse(0, 0, 4, 1.6, 0, 0, 7);
+    g.fill();
+    g.translate(0, -bob);
+    g.fillStyle = C.legs;
+    g.fillRect(-2.5, -3, 2, 3);
+    g.fillRect(0.5, -3, 2, 3);
+    g.fillStyle = C.shirts[p.k % C.shirts.length];
+    rr(g, -3.5, -9, 7, 7, 2);
+    g.fill();
+    g.fillStyle = C.skins[(p.k >> 3) % C.skins.length];
+    g.beginPath();
+    g.arc(0, -11.5, 2.6, 0, 7);
+    g.fill();
+    if (p.st === 'leave') {
+      // sign lowered, carried at the side
+      g.fillStyle = C.sign;
+      g.fillRect(3.5, -7, 3, 6);
+    } else {
+      g.translate(3.5, -6);
+      g.rotate(walking ? 0.15 : Math.sin(t * 4 + ph) * 0.25);
+      g.strokeStyle = C.stick;
+      g.lineWidth = 1.2;
+      g.beginPath();
+      g.moveTo(0, 0);
+      g.lineTo(0, -11);
+      g.stroke();
+      g.fillStyle = C.sign;
+      g.fillRect(-5, -17, 10, 7);
+      g.fillStyle = C.ink;
+      g.fillRect(-3.5, -15, 7, 1.2);
+      g.fillRect(-3.5, -12.6, 5, 1.2);
     }
     g.restore();
   }
@@ -466,5 +553,5 @@ export function makeSprites(P) {
     }
   }
 
-  return { drawItem, drawB, paintTile, paintShore, paintGrid, drawToolIcon };
+  return { drawItem, drawB, drawPerson, paintTile, paintShore, paintGrid, drawToolIcon };
 }

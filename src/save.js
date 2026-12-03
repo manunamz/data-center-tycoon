@@ -20,7 +20,8 @@ export function load() {
     const d = JSON.parse(localStorage.getItem('dct-save'));
     if (!d) return false;
     gen(d.S.seed);
-    game.S = d.S;
+    // Saves from before protests have no crowd or unrest.
+    game.S = { unrest: 0, crowd: [], spawnT: 0, appeased: 0, ...d.S };
     game.grid = new Array(W * H).fill(null);
     for (const b of game.S.bld) game.grid[b.y * W + b.x] = b;
     Object.assign(game.cam, d.cam);

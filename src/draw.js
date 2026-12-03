@@ -4,6 +4,7 @@ import { cv, ctx } from './dom.js';
 import { game } from './state.js';
 import { canPlace } from './sim.js';
 import { theme } from './theme.js';
+import { picketed } from './protest.js';
 
 export function resize() {
   const dpr = Math.min(2, devicePixelRatio || 1);
@@ -57,6 +58,10 @@ export function render() {
       b.y * T + T / 2 + DY[b.d] * o * T,
     );
   }
+  for (const p of game.S.crowd) {
+    if (p.x < x0 - 2 || p.x > x1 + 3 || p.y < y0 - 2 || p.y > y1 + 3) continue;
+    theme.drawPerson(ctx, p, p.x * T, p.y * T, game.time);
+  }
   // status icons
   const blinkOn = Math.sin(game.time * 6) > 0;
   for (const b of game.S.bld) {
@@ -84,6 +89,15 @@ export function render() {
       ctx.setLineDash([3, 3]);
       ctx.strokeRect(b.x * T + 2, b.y * T + 2, T - 4, T - 4);
       ctx.setLineDash([]);
+    }
+    if (picketed(b) && blinkOn) {
+      // a little protest sign in the corner: this building is shut down
+      ctx.fillStyle = fx.picket[0];
+      ctx.fillRect(b.x * T + 2, b.y * T + 2, 11, 8);
+      ctx.fillStyle = fx.picket[1];
+      ctx.fillRect(b.x * T + 4, b.y * T + 4, 7, 1.5);
+      ctx.fillRect(b.x * T + 4, b.y * T + 6.5, 5, 1.5);
+      ctx.fillRect(b.x * T + 7, b.y * T + 10, 1.5, 4);
     }
     if (b.t === 'rack' && b.gpus && game.S.cool < 0.8) {
       ctx.fillStyle = '#ff5050';

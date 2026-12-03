@@ -111,6 +111,10 @@ export function newGame(seed) {
     dem: 0,
     heat: 0,
     cap: 0,
+    unrest: 0,
+    crowd: [],
+    spawnT: 0,
+    appeased: 0,
   };
   game.grid = new Array(W * H).fill(null);
   centerCam();

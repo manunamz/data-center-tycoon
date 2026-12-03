@@ -1,6 +1,7 @@
 // Placing and removing buildings, and the fixed-step simulation: machines, belts, power, cooling, money.
 import { T, W, H, DX, DY, BELT_SPD, RATE, ITEMS, DEFS, GOALS } from './config.js';
 import { game } from './state.js';
+import { updateProtest, picketed } from './protest.js';
 import { toast, selectB, updGoal } from './ui.js';
 
 export const at = (x, y) => (x < 0 || y < 0 || x >= W || y >= H ? null : game.grid[y * W + x]);
@@ -113,14 +114,16 @@ export function pushOut(b) {
 }
 export function step(dt) {
   game.time += dt;
+  updateProtest(dt);
   let sup = 0,
     dem = 0,
     heat = 0,
     cap = 0;
   for (const b of game.S.bld) {
     const D = DEFS[b.t];
-    if (D.s) sup += D.s;
-    if (D.cool) cap += D.cool;
+    const out = !picketed(b);
+    if (D.s && out) sup += D.s;
+    if (D.cool && out) cap += D.cool;
     if (D.p) dem += b.t === 'rack' ? 1 + b.gpus * 1.5 : D.p * (b.work ? 1 : 0.2);
     if (b.t === 'rack') heat += b.gpus;
   }
@@ -129,6 +132,11 @@ export function step(dt) {
   Object.assign(game.S, { sup, dem, heat, cap, pwr: pw, cool: cl });
   let comp = 0;
   for (const b of game.S.bld) {
+    if (picketed(b)) {
+      b.work = false;
+      if (b.out.length) pushOut(b);
+      continue;
+    }
     switch (b.t) {
       case 'miner':
         if (b.out.length < 2) {
@@ -222,7 +230,11 @@ export function step(dt) {
   }
   // particles
   for (const b of game.S.bld) {
-    if ((b.t === 'plant' || b.t === 'pump') && Math.random() < dt * (b.t === 'plant' ? 6 : 2.5))
+    if (
+      (b.t === 'plant' || b.t === 'pump') &&
+      !picketed(b) &&
+      Math.random() < dt * (b.t === 'plant' ? 6 : 2.5)
+    )
       game.parts.push({
         x: b.x * T + T / 2 + (Math.random() - 0.5) * 8,
         y: b.y * T + T / 2 - 4,

@@ -57,7 +57,7 @@ export const DEFS = {
     d: 'Sells anything delivered to it. GPUs fetch $25.',
   },
   solar: { n: 'Solar Array', c: 80, s: 4, d: '+4 MW of power.' },
-  plant: { n: 'Gas Turbine', c: 600, s: 40, d: '+40 MW of power.' },
+  plant: { n: 'Gas Turbine', c: 600, s: 40, d: '+40 MW of power. The town hates the fumes.' },
   ac: {
     n: 'CRAC Unit',
     c: 70,
@@ -68,7 +68,12 @@ export const DEFS = {
     n: 'Lake Chiller',
     c: 300,
     cool: 18,
-    d: '+18 cooling. Must touch water.',
+    d: '+18 cooling. Must touch water. The town worries about its lake.',
+  },
+  park: {
+    n: 'Community Park',
+    c: 150,
+    d: 'Calms the town. Each park offsets about one and a half gas turbines of unrest.',
   },
   del: {
     n: 'Bulldoze',
@@ -87,6 +92,7 @@ export const TOOLS = [
   'plant',
   'ac',
   'pump',
+  'park',
   'del',
 ];
 export const GOALS = [
@@ -121,6 +127,11 @@ export const GOALS = [
     r: 800,
   },
   { t: 'Reach 40 PF of compute', ok: () => game.S.comp >= 40, r: 3000 },
+  {
+    t: 'Keep the peace: hear out protestors or build a Community Park',
+    ok: () => game.S.appeased > 0 || game.S.bld.some((b) => b.t === 'park'),
+    r: 1000,
+  },
   {
     t: 'Earn $100,000 total — become a hyperscaler',
     ok: () => game.S.earned >= 1e5,

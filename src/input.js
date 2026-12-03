@@ -6,6 +6,7 @@ import { at, place, remove } from './sim.js';
 import { resize } from './draw.js';
 import { selectB, setTool } from './ui.js';
 import { nextTheme } from './theme.js';
+import { crowdSiteNear } from './protest.js';
 
 const ptrs = new Map();
 let gest = null,
@@ -56,8 +57,10 @@ const up = (e) => {
   const [tx, ty] = toTile(e.clientX, e.clientY);
   if (g.moved && !(game.tool === 'belt' && !g.placed)) return;
   if (game.tool === 'sel') {
-    const b = at(tx, ty);
-    selectB(b);
+    // A tap on a protestor selects the building they're protesting.
+    const wx = (e.clientX / game.cam.z + game.cam.x) / T,
+      wy = (e.clientY / game.cam.z + game.cam.y) / T;
+    selectB(crowdSiteNear(wx, wy) || at(tx, ty));
   } else if (game.tool === 'del') {
     const b = at(tx, ty);
     if (b) remove(b);
