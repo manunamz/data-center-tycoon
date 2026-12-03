@@ -1,0 +1,87 @@
+// Industrial theme: night-shift factory floor. Steel, hazard amber, coolant blue, LED green.
+import { makeSprites } from './sprites.js';
+
+const AMBER = '#e8a317';
+
+export const { drawItem, drawB, paintTile, paintShore, paintGrid, drawToolIcon } = makeSprites({
+  shadow: '#00000055',
+  itemShadow: '#00000066',
+  itemGlint: '#ffffff55',
+  rim: null,
+  arrow: '#ffa62b',
+  arrowEdge: '#1a1205',
+  ore: { si: '#a9bccf', cu: '#d9823b' },
+  wafer: { edge: '#2a6f8f', face: '#7ad7ff' },
+  wire: { outer: '#ffb35c', inner: '#a85a1c' },
+  gpu: { board: '#0d3b22', face: '#3ddc84', fans: '#16241c', pins: '#ffd34a' },
+  belt: { base: '#24272c', bed: '#3a3f47', rail: AMBER, chevron: '#5c636e' },
+  miner: { top: '#4a4f57', side: '#2a2d33', stripe: AMBER, head: '#1a1c20', bit: '#c8ccd2' },
+  fab: {
+    top: '#5a6068',
+    side: '#2f3339',
+    window: '#22262b',
+    glow: '255,150,40',
+    idle: 0.15,
+    vent: '#3a3f46',
+  },
+  asm: {
+    top: '#3c4b5a',
+    side: '#232c35',
+    bed: '#1a2027',
+    bedGlow: '#3ddc8455',
+    joint: AMBER,
+    arm: '#f0b52a',
+    claw: '#222',
+  },
+  rack: {
+    top: '#1f2329',
+    side: '#0f1114',
+    face: '#0a0c0f',
+    slot: '#262b33',
+    led: ['#3aa8ff', '#3ddc84'],
+    ledDim: '#145a36',
+    alarm: '#ff5050',
+    alarmDim: '#5a1a1a',
+  },
+  dock: { floor: '#4b3a22', dash: AMBER, crate: '#8a6a3a', crateEdge: '#5a4220', sign: '#ffa62b' },
+  solar: { frame: '#8b929b', cell: '#1b3e7a', grid: '#4f7fc9', sheen: '#ffffff22' },
+  plant: { shell: ['#b5aa98', '#6b6255'], well: '#2a2520', core: '255,140,30', ring: AMBER },
+  ac: { top: '#c9ced6', side: '#7d838c', hole: '#2a2e34', blade: '#9aa3ad', hub: '#3aa8ff' },
+  pump: {
+    top: '#4b5560',
+    side: '#262d35',
+    pipe: '#2a7fd4',
+    pipeHi: '#5ab8ff',
+    hole: '#1a1f25',
+    blade: '#7fc4ff',
+  },
+  ground: {
+    water: '#0f5f6e',
+    soil: (v) => `hsl(${32 + v * 14},18%,${20 + v * 8}%)`,
+    speck: ['#0000001c', '#ffffff0a'],
+    si: ['#8fa6bd', '#c8d8e8', '#5d7389'],
+    cu: ['#c0662a', '#f0a050', '#7a3a14'],
+    rock: ['#1c1a17', '#2f2c28', '#45413b'],
+    shore: '#6b5a3e',
+    shoreWidth: 4,
+    grid: () => '#ffffff08',
+  },
+  icons: { cursor: '#e8ecf1', dozer: AMBER, tread: '#333', blade: '#ff5050' },
+});
+
+// Colours for the overlays drawn every frame in render().
+export const fx = {
+  bg: '#0b3b46',
+  water: (a) => `rgba(90,210,230,${a})`,
+  glint: '#bff4ff55',
+  power: '#ffa62b',
+  noPower: '#ff3b3b',
+  powerBolt: '#111',
+  blocked: '#ff3b3b',
+  part: (a) => `rgba(230,235,240,${a})`,
+  float: '#ffd34a',
+  select: '#ffa62b',
+  ok: '#3ddc84',
+  bad: '#ff5050',
+  del: '#ff505044',
+};

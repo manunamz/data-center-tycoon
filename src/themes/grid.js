@@ -1,0 +1,93 @@
+// Neon Grid theme: the same physical plant after dark. Graphite and gunmetal machines on a black
+// floor ruled with faint light lines; the colour comes from what's lit: cyan trim, rails, windows
+// and arrows, magenta GPUs, orange power and trade.
+import { makeSprites } from './sprites.js';
+
+const CYAN = '#4cd6ea',
+  ICE = '#d4f1f6',
+  ORANGE = '#f2a453',
+  MAGENTA = '#de6fcf',
+  RED = '#ec5368',
+  VOID = '#06080b';
+
+export const { drawItem, drawB, paintTile, paintShore, paintGrid, drawToolIcon } = makeSprites({
+  shadow: '#00000088',
+  itemShadow: '#00000099',
+  itemGlint: '#ffffff66',
+  rim: '#4cd6ea59',
+  arrow: CYAN,
+  arrowEdge: '#03161c',
+  ore: { si: '#bfe9f2', cu: ORANGE },
+  wafer: { edge: '#1c5866', face: '#8fe6f2' },
+  wire: { outer: ORANGE, inner: '#7a3e12' },
+  gpu: { board: '#1a0a1d', face: MAGENTA, fans: '#200c24', pins: CYAN },
+  belt: { base: '#07090c', bed: '#131a21', rail: '#2f9fb3', chevron: '#26313c' },
+  miner: { top: '#232b35', side: '#0e1318', stripe: CYAN, head: VOID, bit: '#7d8d9c' },
+  fab: {
+    top: '#28313c',
+    side: '#0f141a',
+    window: '#04070a',
+    glow: '76,214,234',
+    idle: 0.12,
+    vent: '#161d25',
+  },
+  asm: {
+    top: '#202a36',
+    side: '#0c1117',
+    bed: '#05080b',
+    bedGlow: '#de6fcf44',
+    joint: CYAN,
+    arm: '#56677a',
+    claw: VOID,
+  },
+  rack: {
+    top: '#161c24',
+    side: VOID,
+    face: '#030508',
+    slot: '#121820',
+    led: [CYAN, MAGENTA],
+    ledDim: '#14424c',
+    alarm: RED,
+    alarmDim: '#3a1018',
+  },
+  dock: { floor: '#151b22', dash: ORANGE, crate: '#29323d', crateEdge: '#0b0f14', sign: ORANGE },
+  solar: { frame: '#323b46', cell: '#0a1830', grid: '#3f78b0', sheen: '#ffffff14' },
+  plant: { shell: ['#46505c', '#171d24'], well: VOID, core: '242,164,83', ring: ORANGE },
+  ac: { top: '#2f3843', side: '#151b22', hole: VOID, blade: '#5d6b78', hub: CYAN },
+  pump: {
+    top: '#232b35',
+    side: '#0e1318',
+    pipe: '#155a6e',
+    pipeHi: CYAN,
+    hole: VOID,
+    blade: '#7fdcec',
+  },
+  ground: {
+    water: '#05141d',
+    soil: (v) => `hsl(212,16%,${7 + v * 4}%)`,
+    speck: ['#00000033', '#4cd6ea0d'],
+    si: ['#2b4350', '#bfe9f2', '#0b151b'],
+    cu: ['#4a2b14', ORANGE, '#180c04'],
+    rock: ['#040507', '#0d1116', '#1a2028'],
+    shore: '#2f9fb3',
+    shoreWidth: 2,
+    grid: (i) => (i % 4 ? '#4cd6ea0c' : '#4cd6ea1f'),
+  },
+  icons: { cursor: ICE, dozer: '#4a5866', tread: '#0b0f14', blade: RED },
+});
+
+export const fx = {
+  bg: '#01030a',
+  water: (a) => `rgba(76,214,234,${a * 0.45})`,
+  glint: '#c8faff66',
+  power: ORANGE,
+  noPower: RED,
+  powerBolt: '#01030a',
+  blocked: RED,
+  part: (a) => `rgba(150,172,186,${a * 0.45})`,
+  float: ORANGE,
+  select: CYAN,
+  ok: CYAN,
+  bad: RED,
+  del: '#ec536830',
+};

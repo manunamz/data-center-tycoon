@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"
+    />
+    <title>Data Center Tycoon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Russo+One&family=Orbitron:wght@600;800&family=Rajdhani:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <canvas id="c"></canvas>
+    <div id="hud">
+      <div class="chip" id="money"><b id="hMoney">$0</b><small id="hRate">+$0/s</small></div>
+      <div class="chip"><b id="hComp">0 PF</b><small>compute</small></div>
+      <div class="chip">
+        <small id="hPow">Power 0/0 MW</small>
+        <div class="meter"><i id="mPow"></i></div>
+      </div>
+      <div class="chip">
+        <small id="hCool">Cooling 0/0</small>
+        <div class="meter"><i id="mCool"></i></div>
+      </div>
+      <div class="sp"></div>
+      <button class="ibtn" id="thm">◐</button>
+      <button class="ibtn" id="spd">1×</button>
+      <button class="ibtn" id="mbtn" aria-label="Menu">☰</button>
+    </div>
+    <div id="goal">
+      <div class="t">OBJECTIVE</div>
+      <div id="gtxt"></div>
+    </div>
+    <div id="insp"></div>
+    <div id="tip"></div>
+    <button id="rot" aria-label="Rotate">↻</button>
+    <div id="bar"></div>
+    <div id="toast"></div>
+    <div id="splash">
+      <div class="card">
+        <h1 class="logo">DATA CENTER<br />TYCOON</h1>
+        <p>
+          Mine silicon and copper, fab wafers and wire, assemble GPUs, and rack them up. Keep the
+          lights on and the chips cool.
+        </p>
+        <ul>
+          <li>
+            <b>Tap</b> a building in the bar, then tap the map to place it. Machines output in the
+            arrow's direction.
+          </li>
+          <li>
+            <b>Drag</b> with Conveyor to lay belts. Drag with Select (or two fingers) to pan; pinch
+            to zoom.
+          </li>
+          <li>Racks earn money per GPU, but only with <b>power</b> and <b>cooling</b>.</li>
+          <li>Desktop: R rotate, Q / Esc deselect, T theme, wheel zoom, right-drag pan.</li>
+        </ul>
+        <button class="big" id="bNew">New Game</button>
+        <button class="big alt" id="bCont" style="display: none">Continue</button>
+        <br />
+        <button class="link" id="bThm">Theme</button>
+      </div>
+    </div>
+    <div id="menu">
+      <div class="card">
+        <h2 class="logo" style="font-size: 34px">PAUSED</h2>
+        <p id="mStats"></p>
+        <button class="big" id="mRes">Resume</button><br />
+        <button class="big alt" id="mNew">New Map</button>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

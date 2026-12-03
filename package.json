@@ -1,0 +1,16 @@
+{
+  "name": "data-center-tycoon",
+  "private": true,
+  "license": "MIT",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Mine silicon and copper, fab wafers and wire, assemble GPUs, and rack them up. Keep the lights on and the chips cool.",
+  "scripts": {
+    "dev": "vite --port 5420 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --port 5421 --strictPort"
+  },
+  "devDependencies": {
+    "vite": "7"
+  }
+}
