@@ -8,6 +8,8 @@ Mine silicon and copper, fab wafers and wire, assemble GPUs, and rack them up. K
 
 A top-down factory sim on one canvas, playable with touch or mouse. It started as a single-file Claude artifact.
 
+[![Trailer: from the title screen, a gas turbine goes down, drills on silicon and copper feed merging belts into a wafer fab and GPU assembler, and a server rack fills under cooling units. A hyperscale hall of racks, chillers and turbines runs at 4× as the camera pulls back over the lake. Then protestors with signs picket the turbines; one tap and Hear them out sends them home, and two Community Parks go down. A switch from the Industrial theme to Neon Grid, and the logo.](media/demo.webp)](media/demo.mp4)
+
 ## Run it
 
 ```sh
@@ -46,7 +48,7 @@ Plain JavaScript modules, built with Vite. No framework.
 - `src/theme.js` picks the theme. `src/themes/sprites.js` draws every building, item, terrain tile and tool icon from a palette; `src/themes/industrial.js` and `src/themes/grid.js` are those palettes plus the overlay colours. The page chrome follows through CSS variables on `<html data-theme>`.
 - `src/ui.js`, `src/input.js`, `src/save.js`: HUD and menus, pointer and keyboard input, autosave.
 - `src/main.js`: wires it up and runs the loop.
-- `logo/logo.svg` is the logo and favicon. `media/` holds the cover art.
+- `logo/logo.svg` is the logo and favicon. `media/` holds the cover art, the demo video and its looping preview.
 
 ## License
 
