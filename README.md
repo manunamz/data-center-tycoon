@@ -17,6 +17,10 @@ yarn dev            # http://localhost:5420
 
 `yarn build` writes a static site to `dist/`, and `yarn preview` serves it on 5421.
 
+## Deploying
+
+`netlify.toml` deploys it to Netlify as a static site: Netlify runs `yarn build` and publishes `dist/` (about 50 KB) with security headers. There are no functions and no environment variables to set. Connect the repo in Netlify and it picks up the rest.
+
 ## Playing
 
 - Pick a building in the bar, then tap the map to place it. Machines push their output the way the arrow points.
