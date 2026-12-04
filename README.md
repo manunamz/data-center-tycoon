@@ -2,7 +2,9 @@
 
 [![underhood: no magic](https://underhood-badge.netlify.app/badges/code-only.svg)](https://underhood-badge.netlify.app)
 
-![Cover art: a sprawling industrial data center at night, with rows of server racks glowing green and blue, cooling towers venting steam, blue coolant pipes, robot arms, a freight train, and a lake with outflow pipes](media/data-center-tycoon.jpeg)
+[![Cover art: a sprawling industrial data center at night, with rows of server racks glowing green and blue, cooling towers venting steam, blue coolant pipes, robot arms, a freight train, and a lake with outflow pipes](media/data-center-tycoon.jpeg)](https://unitedcompute.ai)
+
+(image [src](https://x.com/yachty66/status/2128097877909999855); also see: [unitedcompute.ai](https://unitedcompute.ai))
 
 Mine silicon and copper, fab wafers and wire, assemble GPUs, and rack them up. Keep the lights on and the chips cool.
 
